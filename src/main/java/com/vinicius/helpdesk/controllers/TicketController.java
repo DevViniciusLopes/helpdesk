@@ -2,6 +2,8 @@ package com.vinicius.helpdesk.controllers;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,6 +43,12 @@ public class TicketController {
 	@PutMapping("/{id}")
 	public Ticket updateTicket(@PathVariable Long id, @RequestBody Ticket ticket) {
 		return service.updateTicket(id, ticket);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteTicket(@PathVariable Long id){ 
+		service.deleteTicket(id);
+		return ResponseEntity.noContent().build();
 	}
 	
 }

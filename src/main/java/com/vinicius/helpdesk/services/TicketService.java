@@ -37,8 +37,12 @@ public class TicketService {
 		  realticket.setTitle(ticket.getTitle());
 		  realticket.setDescription(ticket.getDescription());
 		  realticket.setStatus(ticket.getStatus());
-		  return repository.save(realticket);
-		  
+		  return repository.save(realticket); 
+	 }
+	 
+	 public void deleteTicket(Long id) {
+		 findByID(id);
+		 repository.deleteById(id);
 	 }
 	
 }
