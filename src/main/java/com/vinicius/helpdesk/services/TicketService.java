@@ -31,5 +31,14 @@ public class TicketService {
 	 public Ticket findByID(Long id){
 		 return repository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Ticket not found"));
 	 }
+	 
+	 public Ticket updateTicket(Long id, Ticket ticket) {
+		  Ticket realticket = findByID(id);
+		  realticket.setTitle(ticket.getTitle());
+		  realticket.setDescription(ticket.getDescription());
+		  realticket.setStatus(ticket.getStatus());
+		  return repository.save(realticket);
+		  
+	 }
 	
 }
