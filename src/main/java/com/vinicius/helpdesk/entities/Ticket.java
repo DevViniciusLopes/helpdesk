@@ -9,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Ticket {
@@ -16,10 +18,13 @@ public class Ticket {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	@NotBlank
 	private String title;
+	@NotBlank
 	private String description;
 	private Instant createdAt;
 	@Enumerated(EnumType.STRING)
+	@NotNull
 	private TicketStatus status;
 	
 	@PrePersist
@@ -39,7 +44,6 @@ public class Ticket {
 		
 		this.title = title;
 		this.description = description;
-		this.createdAt = createdAt;
 		this.status = status;
 	}
 
@@ -67,9 +71,6 @@ public class Ticket {
 		return createdAt;
 	}
 
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
 
 	public TicketStatus getStatus() {
 		return status;

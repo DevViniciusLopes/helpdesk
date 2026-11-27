@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.vinicius.helpdesk.entities.Ticket;
 import com.vinicius.helpdesk.services.TicketService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/tickets")
 public class TicketController {
@@ -26,7 +28,8 @@ public class TicketController {
 	}
 	
 	@PostMapping
-	public Ticket postAdd(@RequestBody Ticket ticket) {
+	
+	public Ticket postAdd(@RequestBody @Valid Ticket ticket) {
 		return service.addTicket(ticket);
 	}
 	
@@ -41,7 +44,8 @@ public class TicketController {
 	 }
 	
 	@PutMapping("/{id}")
-	public Ticket updateTicket(@PathVariable Long id, @RequestBody Ticket ticket) {
+	
+	public Ticket updateTicket(@PathVariable Long id, @RequestBody @Valid Ticket ticket) {	
 		return service.updateTicket(id, ticket);
 	}
 	
